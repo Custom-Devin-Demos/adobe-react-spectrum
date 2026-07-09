@@ -10,6 +10,7 @@
  * governing permissions and limitations under the License.
  */
 
+import {createPortal} from 'react-dom';
 import {DOMAttributes} from '@react-types/shared';
 import React, {
   AriaAttributes,
@@ -20,7 +21,6 @@ import React, {
   useMemo,
   useState
 } from 'react';
-import ReactDOM from 'react-dom';
 import {useIsSSR} from '../ssr/SSRProvider';
 import {useUNSAFE_PortalContext} from './PortalProvider';
 
@@ -154,7 +154,7 @@ export function OverlayContainer(props: OverlayContainerProps): React.ReactPorta
   }
 
   let contents = <OverlayProvider {...rest} />;
-  return ReactDOM.createPortal(contents, portalContainer);
+  return createPortal(contents, portalContainer);
 }
 
 interface ModalAriaProps extends DOMAttributes {

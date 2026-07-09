@@ -10,7 +10,7 @@
  * governing permissions and limitations under the License.
  */
 
-import {act} from 'react-dom/test-utils';
+import {act, pointerMap, render, simulateMobile} from '@react-spectrum/test-utils-internal';
 import {Button} from '../../src/button/Button';
 import {Content} from '../../src/view/Content';
 import {ContextualHelp} from '../../src/contextualhelp/ContextualHelp';
@@ -18,7 +18,6 @@ import {Form} from '../../src/form/Form';
 import {Heading} from '../../src/text/Heading';
 import {Item} from 'react-stately/Item';
 import {Picker} from '../../src/picker/Picker';
-import {pointerMap, render, simulateMobile} from '@react-spectrum/test-utils-internal';
 import {Provider} from '../../src/provider/Provider';
 import React from 'react';
 import {TextField} from '../../src/textfield/TextField';

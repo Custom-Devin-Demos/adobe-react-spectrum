@@ -21,9 +21,9 @@
     "storybook": "^10.0.0"
   },
   "devDependencies": {
-    "react": "*"
+    "react": "^19.0.0"
   },
   "peerDependencies": {
-    "react": "*"
+    "react": "^19.0.0"
   }
 }
