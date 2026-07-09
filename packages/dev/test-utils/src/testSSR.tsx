@@ -12,23 +12,12 @@
 
 // Can't `import` babel, have to require?
 const babel = require('@babel/core');
-let act = require('react').act;
-if (!act) {
-  act = require('@testing-library/react').act;
-}
+const ReactDOMClient = require('react-dom/client');
 import {evaluate} from './ssrUtils';
 import http from 'http';
 import React from 'react';
-import ReactDOM from 'react-dom';
 import {SSRProvider} from 'react-aria/SSRProvider';
 import util from 'util';
-
-let ReactDOMClient;
-try {
-  ReactDOMClient = require('react-dom/client');
-} catch {
-  // ignore.
-}
 
 export async function testSSR(
   filename: string,
@@ -78,15 +67,9 @@ export async function testSSR(
             let container = document.querySelector('#root');
             runAfterServer?.();
             let element = evaluate(source, filename);
-            if (ReactDOMClient) {
-              act(() =>
-                ReactDOMClient.hydrateRoot(container, <SSRProvider>{element}</SSRProvider>)
-              );
-            } else {
-              act(() => {
-                (ReactDOM as any).hydrate(<SSRProvider>{element}</SSRProvider>, container);
-              });
-            }
+            React.act(() =>
+              ReactDOMClient.hydrateRoot(container, <SSRProvider>{element}</SSRProvider>)
+            );
           } catch (err: any) {
             errors.push(err.stack);
           }
