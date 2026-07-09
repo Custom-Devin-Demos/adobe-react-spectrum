@@ -75,11 +75,9 @@ export function destroyAnnouncer(): void {
   }
 }
 
-// LiveAnnouncer is implemented using vanilla DOM, not React. That's because as of React 18
-// ReactDOM.render is deprecated, and the replacement, ReactDOM.createRoot is moved into a
-// subpath import `react-dom/client`. That makes it hard for us to support multiple React versions.
-// As a global API, we can't use portals without introducing a breaking API change. LiveAnnouncer
-// is simple enough to implement without React, so that's what we do here.
+// LiveAnnouncer is implemented using vanilla DOM, not React. As a global API, we can't use
+// portals without introducing a breaking API change, and LiveAnnouncer is simple enough to
+// implement without React, so that's what we do here.
 // See this discussion for more details: https://github.com/reactwg/react-18/discussions/125#discussioncomment-2382638
 class LiveAnnouncer {
   node: HTMLElement | null = null;
