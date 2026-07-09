@@ -10,7 +10,7 @@
  * governing permissions and limitations under the License.
  */
 
-import {act} from 'react-dom/test-utils';
+import {act} from '@react-spectrum/test-utils-internal';
 import {enableShadowDOM} from 'react-stately/private/flags/flags';
 import {getActiveElement} from '../../src/utils/shadowdom/DOMFunctions';
 import {getOwnerDocument, getOwnerWindow} from '../../src/utils/domHelpers';

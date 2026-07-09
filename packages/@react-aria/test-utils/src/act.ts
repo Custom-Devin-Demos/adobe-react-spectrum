@@ -11,14 +11,8 @@
  */
 
 import * as React from 'react';
-import * as ReactDOMTestUtils from 'react-dom/test-utils';
 
-let actImpl: typeof ReactDOMTestUtils.act;
-if (typeof React.act === 'function') {
-  actImpl = React.act;
-} else {
-  actImpl = ReactDOMTestUtils.act;
-}
+let actImpl = React.act;
 
 export const act: typeof actImpl = fn => {
   // only wrap in act if in test environment, breaks vite browser test if test utils are used otherwise

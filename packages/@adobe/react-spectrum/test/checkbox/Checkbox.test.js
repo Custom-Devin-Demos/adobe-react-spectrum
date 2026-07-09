@@ -10,11 +10,10 @@
  * governing permissions and limitations under the License.
  */
 
-import {act} from 'react-dom/test-utils';
+import {act, pointerMap, render} from '@react-spectrum/test-utils-internal';
 import {Button} from '../../src/button/Button';
 import {Checkbox} from '../../src/checkbox/Checkbox';
 import {Form} from '../../src/form/Form';
-import {pointerMap, render} from '@react-spectrum/test-utils-internal';
 import {Provider} from '../../src/provider/Provider';
 import React from 'react';
 import {defaultTheme as theme} from '../../src/theme-default/defaultTheme';

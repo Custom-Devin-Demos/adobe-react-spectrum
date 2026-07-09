@@ -29,10 +29,8 @@ describe('useId', function () {
 
     jest.isolateModules(() => {
       let React = require('react');
-      let ReactDOM = require('react-dom');
-      let {act} = require('react-dom/test-utils');
+      let {act} = React;
       let {useId} = require('../../src/utils/useId');
-      let isReact18OrHigher = parseInt(React.version, 10) >= 18;
 
       function Test({tick}) {
         let id = useId();
@@ -42,19 +40,11 @@ describe('useId', function () {
       let container = document.createElement('div');
       document.body.appendChild(container);
 
-      // Use createRoot for React 18+ and ReactDOM.render for older
-      let renderElement;
-      let unmount;
-      if (isReact18OrHigher) {
-        let {createRoot} = require('react-dom/client');
-        global.IS_REACT_ACT_ENVIRONMENT = true;
-        let root = createRoot(container);
-        renderElement = el => root.render(el);
-        unmount = () => root.unmount();
-      } else {
-        renderElement = el => ReactDOM.render(el, container);
-        unmount = () => ReactDOM.unmountComponentAtNode(container);
-      }
+      let {createRoot} = require('react-dom/client');
+      global.IS_REACT_ACT_ENVIRONMENT = true;
+      let root = createRoot(container);
+      let renderElement = el => root.render(el);
+      let unmount = () => root.unmount();
 
       act(() => {
         renderElement(React.createElement(Test, {tick: 0}));
@@ -98,10 +88,8 @@ describe('useId', function () {
 
     jest.isolateModules(() => {
       let React = require('react');
-      let ReactDOM = require('react-dom');
-      let {act} = require('react-dom/test-utils');
+      let {act} = React;
       let {useId, mergeIds} = require('../../src/utils/useId');
-      let isReact18OrHigher = parseInt(React.version, 10) >= 18;
 
       function Test({tick}) {
         let id = useId();
@@ -111,18 +99,11 @@ describe('useId', function () {
       let container = document.createElement('div');
       document.body.appendChild(container);
 
-      let renderElement;
-      let unmount;
-      if (isReact18OrHigher) {
-        let {createRoot} = require('react-dom/client');
-        global.IS_REACT_ACT_ENVIRONMENT = true;
-        let root = createRoot(container);
-        renderElement = el => root.render(el);
-        unmount = () => root.unmount();
-      } else {
-        renderElement = el => ReactDOM.render(el, container);
-        unmount = () => ReactDOM.unmountComponentAtNode(container);
-      }
+      let {createRoot} = require('react-dom/client');
+      global.IS_REACT_ACT_ENVIRONMENT = true;
+      let root = createRoot(container);
+      let renderElement = el => root.render(el);
+      let unmount = () => root.unmount();
 
       act(() => {
         renderElement(React.createElement(Test, {tick: 0}));
